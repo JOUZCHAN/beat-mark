@@ -1,0 +1,1 @@
+{"name": "Beat Mark", "short_name": "Beat Mark", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#06141d", "theme_color": "#06141d", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
