@@ -175,10 +175,12 @@ const GAME=['flag','flag','shape','flag','old','flag','clues','shape','flag','bo
 
 const unit=()=>{const r=$('#stage').getBoundingClientRect();if(r.width)$('#stage').style.setProperty('--u',(r.width>r.height?Math.min(r.width/600,r.height/300):Math.min(r.width/320,r.height/600))+'px')};new ResizeObserver(unit).observe($('#stage'));
 /* ---------- settings, kept on this phone ---------- */
-const DEF={rounds:10,intro:2,q:20,close:6,reveal:6,winner:4,board:6,end:15,tiles:80,pts:'10,9,8,7,6,5,4,3,2,1',fx:1,cam:'',mir:1};
+const DEF={v:2,rounds:10,intro:2,q:30,close:18,reveal:6,winner:4,board:6,end:15,tiles:80,pts:'10,9,8,7,6,5,4,3,2,1',fx:1,cam:'',mir:1};
 const LAB={rounds:'Rounds per game',intro:'Round title',q:'Time to answer',close:'Extra time for the stream delay',reveal:'Map and story',winner:'Winner screen',board:'Top 10 screen',end:'End screen',tiles:'Flag fully open at (% of time)'};
 const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-const cfg={...DEF,...st('bmcfg'),...window.__cfg};sound=!!cfg.fx;
+/* v2: longer windows, because viewers see the stream 15 to 30 s late; older saved timings are dropped */
+const old0=st('bmcfg')||{};if(old0.v!==2){delete old0.q;delete old0.close;delete old0.v}
+const cfg={...DEF,...old0,...window.__cfg};sound=!!cfg.fx;
 const PTS=()=>cfg.pts.split(/[^0-9]+/).filter(Boolean).map(Number);
 /* ---------- the session: survives a refresh ---------- */
 const fresh=()=>({id:Date.now().toString(36),at:Date.now(),game:1,round:0,pl:{},mk:{c:0,a:0},log:[],link:'',mode:'off'});
@@ -238,7 +240,7 @@ async function round(i){const k=i===cfg.rounds-1?'boss':GAME[i%10]==='boss'?'fla
  show('quiz');opn=Date.now()+(mode==='live'?3000:0);till=Infinity;if(mode==='fake')fake();
  const order=shuf([...Array(24).keys()]);let last=99;const call=k==='boss'?'Subscribe, type your answer':'Subscribe, then type the country';
  await wait(cfg.q,(e,L)=>{const left=Math.max(0,Math.ceil(L-e));$('#bar i').style.transform=`scaleX(${Math.max(0,1-e/L)})`;ring(Math.max(0,1-e/L),left,left<=5);if(left<last&&left<=3&&left)tick();last=left;document.querySelectorAll('#clues li').forEach((l,j)=>l.classList.toggle('on',e>j*L*.16));const ti=document.querySelectorAll('#tiles i'),n=Math.min(24,Math.floor(1+e/(L*cfg.tiles/100)*23));order.slice(0,n).forEach(j=>ti[j]?.classList.add('off'));hint(call)});
- $('#bar i').style.transform='scaleX(0)';ring(0,0,1);hint('Last answers now');await wait(cfg.close);
+ $('#bar i').style.transform='scaleX(0)';ring(0,0,1);hint('Keep typing, answers still count');await wait(cfg.close);
  /* the stream runs a few seconds late, so answers sent just after this still count */
  till=Date.now()+4000;r.done=1;document.querySelectorAll('#tiles i,#clues li').forEach(x=>x.classList.add('off','on'));O.className='done';[...O.children].forEach((b,j)=>{if(j===r.a)b.classList.add('good');else if(j===mine)b.classList.add('bad')});
  if(mine>=0){S.mk.a++;if(mine===r.a)S.mk.c++}marks();hint(`Correct answer: ${'ABCD'[r.a]}`);mine>=0&&mine!==r.a?wrong():good();await wait(1.8);
