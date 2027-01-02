@@ -1,1 +1,1 @@
-{"name": "WhyMark IQ Test", "short_name": "IQ Test", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#06141d", "theme_color": "#06141d", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "WhyMark IQ Test", "short_name": "IQ Test", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#141416", "theme_color": "#141416", "icons": [{"src": "icon-wm.png", "sizes": "512x512", "type": "image/png"}]}
