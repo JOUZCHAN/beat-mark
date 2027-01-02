@@ -11,7 +11,7 @@ const flag=f=>D.fl[f]||W.fl[f];
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const fact=c=>D.c.find(d=>d.f===c.f)?.x||`${c.cap?`The capital is ${c.cap}. `:''}${c.b.length?`It borders ${list(c.b.slice(0,4))}${c.b.length>4?` and ${c.b.length-4} more`:''}.`:'It has no land border with anyone.'}`;
 /* flags that look too much alike never meet in one question */
-const LOOK=[['ro','td','md','ad'],['id','pl'],['ie','ci','it'],['nl','lu','py'],['ru','si','sk','rs'],['no','is'],['co','ec','ve'],['sn','ml','gn','cm'],['au','nz'],['hn','ni','sv'],['ye','iq','eg','sy'],['gh','bo','et'],['sd','jo','ae','kw']];
+const LOOK=[['ro','td','md','ad','be'],['id','pl'],['ie','ci','it','mx','fr'],['nl','lu','py','hu'],['ru','si','sk','rs','bg'],['no','is'],['co','ec','ve'],['sn','ml','gn','cm'],['au','nz'],['hn','ni','sv'],['ye','iq','eg','sy'],['gh','bo','et'],['sd','jo','ae','kw'],['at','lv'],['cn','vn'],['tr','tn'],['fr','nl','lu']];
 const near=(c,n=3)=>{const ok=W.c.filter(x=>x!==c&&!LOOK.some(l=>l.includes(c.f)&&l.includes(x.f)));return[...shuf(ok.filter(x=>x.s===c.s)),...shuf(ok.filter(x=>x.g===c.g&&x.s!==c.s)),...shuf(ok.filter(x=>x.g!==c.g))].slice(0,n)};
 const land=c=>({f:c.f,map:{f:c.f,atlas:c.atlas,n:c.n}});
 const big=W.c.filter(c=>c.ar>2e4),shapes=W.c.filter(c=>D.t[c.f]||c.ar>25e4);
